@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-industrial-950: #ffffff;
+  --color-industrial-900: #fcfcfc;
+  --color-industrial-800: #f0f0f0;
+  --color-industrial-700: #e5e5e5;
+  --color-industrial-600: #d4d4d4;
+  --color-industrial-500: #a3a3a3;
+  --color-industrial-400: #737373;
+  --color-industrial-300: #404040;
+  --color-industrial-200: #262626;
+  --color-industrial-100: #171717;
+  --color-industrial-50: #fafafa;
+
+  --color-accent: #e31e24; /* Logo Red */
+  --color-accent-dark: #b31419;
+  --color-steel: #4d4d4d; /* Logo Grey */
+}
+
+@layer base {
+  body {
+    @apply bg-industrial-950 text-industrial-300 antialiased font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight text-industrial-100;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/80 backdrop-blur-md border border-industrial-800;
+}
+
+.industrial-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.accent-glow {
+  box-shadow: 0 10px 30px rgba(227, 30, 36, 0.15);
+}
+
+.steel-texture {
+  background-image: url("https://www.transparenttextures.com/patterns/brushed-alum.png");
+}
+
+.pipe-line {
+  @apply relative;
+}
+
+.pipe-line::after {
+  content: '';
+  @apply absolute left-0 bottom-0 w-full h-[1px] bg-gradient-to-r from-accent to-transparent opacity-30;
+}
